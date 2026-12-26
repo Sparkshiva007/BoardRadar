@@ -50,8 +50,10 @@ jobs:
           git config user.name "boardradar-bot"
           git config user.email "bot@boardradar.invalid"
           git add data/
-          git diff --cached --quiet || git commit -m "chore: update public competition feed [skip ci]"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update public competition feed [skip ci]"
+            git push || echo "Skipping git push (Pages deployment will still proceed)."
+          fi
 
       - name: Stage public data under /data/ for Pages (matches APK URL — never private tracker data)
         run: |

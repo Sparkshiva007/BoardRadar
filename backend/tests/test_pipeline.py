@@ -72,6 +72,12 @@ def test_prize_extraction():
     assert val == 15000.0
     assert "$15,000" in (label or "")
 
+    # Regression: stray commas after currency markers must never raise ValueError
+    assert extract_prize_usd("Supported in Rs., INR, and USD.") == (None, None)
+    assert extract_prize_usd("Cost $, TBD") == (None, None)
+    label_inr, val_inr = extract_prize_usd("Win ₹1,00,000 cash!")
+    assert label_inr is not None and val_inr is not None and val_inr > 1000
+
 
 def test_duplicate_and_deadline_change_detection():
     a = Opportunity(

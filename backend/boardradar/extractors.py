@@ -140,14 +140,22 @@ def extract_hardware_support(text: str) -> tuple[str, bool | None, str | None]:
 
 
 def extract_prize_usd(text: str) -> tuple[str | None, float | None]:
-    m = re.search(r"\$\s?([\d,]+(?:\.\d{1,2})?)", text)
+    m = re.search(r"\$\s?(\d[\d,]*(?:\.\d{1,2})?)", text)
     if m:
-        val = float(m.group(1).replace(",", ""))
-        return f"${m.group(1)} (extracted)", val
-    m_inr = re.search(r"(?:₹|INR|Rs\.?)\s?([\d,]+)", text, re.I)
+        raw_num = m.group(1).replace(",", "")
+        try:
+            val = float(raw_num)
+            return f"${m.group(1)} (extracted)", val
+        except ValueError:
+            pass
+    m_inr = re.search(r"(?:₹|INR|Rs\.?)\s?(\d[\d,]*)", text, re.I)
     if m_inr:
-        val_inr = float(m_inr.group(1).replace(",", ""))
-        return f"₹{m_inr.group(1)} (extracted)", round(val_inr / 84.0, 2)
+        raw_num = m_inr.group(1).replace(",", "")
+        try:
+            val_inr = float(raw_num)
+            return f"₹{m_inr.group(1)} (extracted)", round(val_inr / 84.0, 2)
+        except ValueError:
+            pass
     return None, None
 
 

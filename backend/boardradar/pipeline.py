@@ -184,15 +184,18 @@ def run_pipeline(
             raw_items = [extract_html_metadata(body, src["url"], src["name"])]
 
         for raw in raw_items:
-            cand = build_opportunity_from_text(
-                title=raw.title,
-                url=raw.url,
-                organiser=src["name"],
-                text=raw.summary,
-                source_name=src["name"],
-                today_iso=today_iso,
-                is_official=src.get("is_official", True),
-            )
+            try:
+                cand = build_opportunity_from_text(
+                    title=raw.title,
+                    url=raw.url,
+                    organiser=src["name"],
+                    text=raw.summary,
+                    source_name=src["name"],
+                    today_iso=today_iso,
+                    is_official=src.get("is_official", True),
+                )
+            except Exception:
+                continue
             if cand is None:
                 continue
             dup = find_duplicate(cand, existing_opps)

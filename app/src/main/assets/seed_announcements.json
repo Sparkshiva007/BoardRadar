@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-26T11:10:00Z",
+  "is_sample_data": false,
+  "announcements": [
+    {
+      "id": "ann_st_ext_2027",
+      "opportunity_id": "st_elektor_stm32cube_2027",
+      "title": "STM32Cube Challenge Submission Extended to Feb 14, 2027",
+      "summary": "Elektor & STMicroelectronics extended the project submission deadline from January 31 to February 14, 2027. Winners will be announced at Embedded World in March 2027.",
+      "announcement_type": "DEADLINE_EXTENSION",
+      "source_url": "https://www.elektormagazine.com/",
+      "evidence_snippet": "Submission deadline extended to February 14, 2027 (previously January 31).",
+      "published_at_iso": "2026-12-20T10:00:00Z",
+      "is_complete_list": false
+    },
+    {
+      "id": "ann_deepx_open_2027",
+      "opportunity_id": "deepx_physical_ai_2027",
+      "title": "Applications Open Dec 28 for 50+ Free NPU Kits",
+      "summary": "The DEEPX Physical AI Challenge 2027 application window runs Dec 28, 2026 – Jan 8, 2027 (18:00 KST). Finalists announced Jan 20.",
+      "announcement_type": "HARDWARE_UPDATE",
+      "source_url": "https://deepx.ai/",
+      "evidence_snippet": "50+ finalist teams selected to receive Raspberry Pi 5 + DEEPX NPU development kit.",
+      "published_at_iso": "2026-12-26T06:00:00Z",
+      "is_complete_list": false
+    }
+  ]
+}

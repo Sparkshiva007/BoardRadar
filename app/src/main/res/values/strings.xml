@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BoardRadar</string>
+    <string name="notif_channel_deadlines">Deadlines &amp; Reminders</string>
+    <string name="notif_channel_discoveries">New Discoveries &amp; Free Hardware</string>
+    <string name="notif_channel_results">Shortlists &amp; Official Results</string>
+</resources>

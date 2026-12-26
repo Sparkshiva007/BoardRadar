@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- PCB chip outline -->
+    <path
+        android:strokeColor="#4DA3FF"
+        android:strokeWidth="3.2"
+        android:fillColor="#111A2E"
+        android:pathData="M40,40 h28 a4,4 0 0,1 4,4 v20 a4,4 0 0,1 -4,4 h-28 a4,4 0 0,1 -4,-4 v-20 a4,4 0 0,1 4,-4 z" />
+    <!-- Radar arc -->
+    <path
+        android:strokeColor="#2EE5E5"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M46,54 A8,8 0 0,1 54,46 M43,54 A11,11 0 0,1 54,43" />
+    <path
+        android:fillColor="#2EE5E5"
+        android:pathData="M54,54 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <!-- PCB pins -->
+    <path
+        android:strokeColor="#8B7CFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M44,34 v5 M54,34 v5 M64,34 v5 M44,69 v5 M54,69 v5 M64,69 v5 M30,48 h5 M30,60 h5 M73,48 h5 M73,60 h5" />
+</vector>

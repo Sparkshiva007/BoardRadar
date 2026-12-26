@@ -1,0 +1,92 @@
+{
+  "sources": [
+    {
+      "id": "element14_challenges",
+      "name": "element14 Design Challenges",
+      "url": "https://community.element14.com/challenges-projects/design-challenges/rss",
+      "type": "RSS",
+      "is_official": true,
+      "enabled": true
+    },
+    {
+      "id": "hackster_contests",
+      "name": "Hackster.io Contests",
+      "url": "https://www.hackster.io/contests",
+      "type": "HTML",
+      "is_official": false,
+      "enabled": true
+    },
+    {
+      "id": "circuitdigest_contests",
+      "name": "CircuitDigest Competitions",
+      "url": "https://circuitdigest.com/rss.xml",
+      "type": "RSS",
+      "is_official": false,
+      "enabled": true
+    },
+    {
+      "id": "digikey_challenges",
+      "name": "DigiKey Challenge Announcements",
+      "url": "https://www.digikey.com/en/resources/design-contests",
+      "type": "HTML",
+      "is_official": true,
+      "enabled": true
+    },
+    {
+      "id": "pcbway_contest",
+      "name": "PCBWay Project Design Contest",
+      "url": "https://www.pcbway.com/project/contest.html",
+      "type": "HTML",
+      "is_official": true,
+      "enabled": true
+    },
+    {
+      "id": "nordic_devzone",
+      "name": "Nordic Semiconductor DevZone",
+      "url": "https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/rss",
+      "type": "RSS",
+      "is_official": true,
+      "enabled": true
+    },
+    {
+      "id": "renesas_news",
+      "name": "Renesas Electronics News & Challenges",
+      "url": "https://www.renesas.com/en/about/press-room",
+      "type": "HTML",
+      "is_official": true,
+      "enabled": true
+    },
+    {
+      "id": "st_blog",
+      "name": "STMicroelectronics Community Blog",
+      "url": "https://blog.st.com/feed/",
+      "type": "RSS",
+      "is_official": true,
+      "enabled": true
+    },
+    {
+      "id": "arduino_blog",
+      "name": "Arduino Blog",
+      "url": "https://blog.arduino.cc/feed/",
+      "type": "RSS",
+      "is_official": true,
+      "enabled": true
+    },
+    {
+      "id": "ieee_cass",
+      "name": "IEEE CASS Student Design Competition",
+      "url": "https://ieee-cas.org/student-design-competition",
+      "type": "HTML",
+      "is_official": true,
+      "enabled": true
+    },
+    {
+      "id": "hackaday_prize",
+      "name": "Hackaday Open Hardware Contests",
+      "url": "https://hackaday.io/contests",
+      "type": "HTML",
+      "is_official": false,
+      "enabled": true
+    }
+  ]
+}

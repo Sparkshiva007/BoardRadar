@@ -1,0 +1,70 @@
+name: BoardRadar Daily Discovery & Publish
+
+on:
+  schedule:
+    # Runs once daily at 01:30 UTC (07:00 IST)
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+    inputs:
+      offline_mode:
+        description: "Run offline validation/rebuild only (no HTTP fetching)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Run pipeline unit tests
+        run: pytest backend/tests -q
+
+      - name: Run BoardRadar discovery engine
+        env:
+          OFFLINE_FLAG: ${{ github.event.inputs.offline_mode == 'true' && '--offline' || '' }}
+        run: |
+          python -m backend.boardradar.pipeline \
+            --config-dir backend/config \
+            --output-dir data \
+            $OFFLINE_FLAG
+
+      - name: Commit updated public JSON feeds (if changed)
+        run: |
+          git config user.name "boardradar-bot"
+          git config user.email "bot@boardradar.invalid"
+          git add data/
+          git diff --cached --quiet || git commit -m "chore: update public competition feed [skip ci]"
+          git push
+
+      - name: Upload GitHub Pages artifact (public data/ only — never private tracker data)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: data
+
+  deploy-pages:
+    needs: discover
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

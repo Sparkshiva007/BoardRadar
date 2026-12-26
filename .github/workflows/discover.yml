@@ -53,10 +53,15 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: update public competition feed [skip ci]"
           git push
 
-      - name: Upload GitHub Pages artifact (public data/ only — never private tracker data)
+      - name: Stage public data under /data/ for Pages (matches APK URL — never private tracker data)
+        run: |
+          mkdir -p _site/data
+          cp -r data/* _site/data/
+
+      - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: data
+          path: _site
 
   deploy-pages:
     needs: discover
